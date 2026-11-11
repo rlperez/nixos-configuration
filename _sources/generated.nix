@@ -8,10 +8,10 @@
 {
   betterbird-release = {
     pname = "betterbird-release";
-    version = "153.6.0esr-bb12";
+    version = "153.7.0esr-bb13";
     src = fetchurl {
-      url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.6.0esr-bb12.en-US.linux-x86_64.tar.xz";
-      sha256 = "sha256-nYC2s0Jcl9k87qutPy3gxyLg/QVTHY0to0SVhqhV9B8=";
+      url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.7.0esr-bb13.en-US.linux-x86_64.tar.xz";
+      sha256 = "sha256-FF0Ho0/AW7pQpBstk7xXaS4GkOV+b9nKQTwvy2QsOTQ=";
     };
   };
   fish-eza = {

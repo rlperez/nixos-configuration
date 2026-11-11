@@ -8,11 +8,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-nYC2s0Jcl9k87qutPy3gxyLg/QVTHY0to0SVhqhV9B8=",
+            "sha256": "sha256-FF0Ho0/AW7pQpBstk7xXaS4GkOV+b9nKQTwvy2QsOTQ=",
             "type": "url",
-            "url": "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.6.0esr-bb12.en-US.linux-x86_64.tar.xz"
+            "url": "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.7.0esr-bb13.en-US.linux-x86_64.tar.xz"
         },
-        "version": "153.6.0esr-bb12"
+        "version": "153.7.0esr-bb13"
     },
     "fish-eza": {
         "cargoLock": null,
