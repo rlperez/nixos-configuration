@@ -7,7 +7,7 @@ let
   rcloneSyncCmd = pkgs.writeShellScript "mega-sync" ''
     set -euo pipefail
 
-    exec ${pkgs.rclone}/bin/rclone sync \
+    exec ${pkgs.rclone}/bin/rclone --config="/etc/restic/rclone.conf" sync \
       ${resticRepo} \
       megas4:${megaBucket}/restic \
       --transfers 24 \
