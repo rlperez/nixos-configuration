@@ -8,15 +8,15 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-FF0Ho0/AW7pQpBstk7xXaS4GkOV+b9nKQTwvy2QsOTQ=",
+            "sha256": "sha256-4ApGMELKvFsSlmlTkwKqX/ohtNEXBdNwnolZzXAPGW4=",
             "type": "url",
-            "url": "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.7.0esr-bb13.en-US.linux-x86_64.tar.xz"
+            "url": "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.9.0esr-bb15.en-US.linux-x86_64.tar.xz"
         },
-        "version": "153.7.0esr-bb13"
+        "version": "153.9.0esr-bb15"
     },
     "fish-eza": {
         "cargoLock": null,
-        "date": "2026-02-06",
+        "date": "2026-12-04",
         "extract": null,
         "name": "fish-eza",
         "passthru": null,
@@ -28,12 +28,12 @@
             "name": null,
             "owner": "givensuman",
             "repo": "fish-eza",
-            "rev": "fb2d8c70e6d894d3b55259e4c4e659a4850581b0",
-            "sha256": "sha256-cFUHMSEMxq/XSeKOLCUArgM9ogY6NqrPmhxaHn5bbQs=",
+            "rev": "6435f526ee27d44c3afaec1c98f018f451e337c4",
+            "sha256": "sha256-vOjSeNzN71T4senuHxM3K/gla/xBR6E5HVF4i59EF9k=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "fb2d8c70e6d894d3b55259e4c4e659a4850581b0"
+        "version": "6435f526ee27d44c3afaec1c98f018f451e337c4"
     },
     "fish-logo": {
         "cargoLock": null,
@@ -65,11 +65,11 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-EzVyVib2y/vzsAt3Q6YDVtLX2tEjzwC7+XSpvu9VaHA=",
+            "sha256": "sha256-PUcMK4t2W8vDYysLiAHz97KkFREoOqpDTNkqmpV0jHs=",
             "type": "url",
-            "url": "https://github.com/logseq/logseq/releases/download/2.0.2/Logseq-linux-x86_64-2.0.2.AppImage"
+            "url": "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x86_64-2.0.4.AppImage"
         },
-        "version": "2.0.2"
+        "version": "2.0.4"
     },
     "logseq-md": {
         "cargoLock": null,

@@ -41,6 +41,10 @@
   };
   programs.zoxide.enable = true;
 
+  security.pki.certificateFiles = [
+    ../certs/homelab-root-ca.crt
+  ];
+
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;

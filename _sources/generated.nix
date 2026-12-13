@@ -8,23 +8,23 @@
 {
   betterbird-release = {
     pname = "betterbird-release";
-    version = "153.7.0esr-bb13";
+    version = "153.9.0esr-bb15";
     src = fetchurl {
-      url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.7.0esr-bb13.en-US.linux-x86_64.tar.xz";
-      sha256 = "sha256-FF0Ho0/AW7pQpBstk7xXaS4GkOV+b9nKQTwvy2QsOTQ=";
+      url = "https://www.betterbird.eu/downloads/LinuxArchive/betterbird-153.9.0esr-bb15.en-US.linux-x86_64.tar.xz";
+      sha256 = "sha256-4ApGMELKvFsSlmlTkwKqX/ohtNEXBdNwnolZzXAPGW4=";
     };
   };
   fish-eza = {
     pname = "fish-eza";
-    version = "fb2d8c70e6d894d3b55259e4c4e659a4850581b0";
+    version = "6435f526ee27d44c3afaec1c98f018f451e337c4";
     src = fetchFromGitHub {
       owner = "givensuman";
       repo = "fish-eza";
-      rev = "fb2d8c70e6d894d3b55259e4c4e659a4850581b0";
+      rev = "6435f526ee27d44c3afaec1c98f018f451e337c4";
       fetchSubmodules = false;
-      sha256 = "sha256-cFUHMSEMxq/XSeKOLCUArgM9ogY6NqrPmhxaHn5bbQs=";
+      sha256 = "sha256-vOjSeNzN71T4senuHxM3K/gla/xBR6E5HVF4i59EF9k=";
     };
-    date = "2026-02-06";
+    date = "2026-12-04";
   };
   fish-logo = {
     pname = "fish-logo";
@@ -40,10 +40,10 @@
   };
   logseq-db = {
     pname = "logseq-db";
-    version = "2.0.2";
+    version = "2.0.4";
     src = fetchurl {
-      url = "https://github.com/logseq/logseq/releases/download/2.0.2/Logseq-linux-x86_64-2.0.2.AppImage";
-      sha256 = "sha256-EzVyVib2y/vzsAt3Q6YDVtLX2tEjzwC7+XSpvu9VaHA=";
+      url = "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-linux-x86_64-2.0.4.AppImage";
+      sha256 = "sha256-PUcMK4t2W8vDYysLiAHz97KkFREoOqpDTNkqmpV0jHs=";
     };
   };
   logseq-md = {

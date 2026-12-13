@@ -17,6 +17,7 @@ in
     hunspellDicts.en_US
 
     logseq-db
+    naps2
     newsflash
     speedcrunch
   ];

@@ -10,17 +10,13 @@
       url = "github:Mic92/nix-ld";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs =
+    {
+      url = "github:nixos/nixpkgs/nixos-unstable";
+    };
 
-    # Pinned to the rev that produced linux-cachyos-bore-lto-x86_64-v3-7.3.1.
-    # The newer rev e9e054507cfd56266983751cf03c7d63242f62c1 ships 7.3.4, whose
-    # Rust module drivers/block/rnull/rnull_mod.ko fails to produce its
-    # per-module BTF (.BTF.1), aborting the module build with:
-    #   FAILED: load BTF from drivers/block/rnull/rnull_mod.ko.BTF.1
-    # Unpin once 7.3.4 builds clean in this environment. See overlay comment below.
     nix-cachyos-kernel = {
-      url = "github:xddxdd/nix-cachyos-kernel/465aeefea2faff3ab6bbf69f6d5c81ac904ceb99";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:xddxdd/nix-cachyos-kernel/release";
     };
 
     nvfetcher.url = "github:berberman/nvfetcher";
@@ -38,27 +34,21 @@
             nixpkgs.overlays = [
               (import ./overlays/default.nix)
 
+              nix-cachyos-kernel.overlays.pinned
+
               (final: prev: {
                 inherit (prev.lixPackageSets.stable)
                   nixpkgs-review
                   nix-eval-jobs
                   nix-fast-build
                   colmena;
-
-                # gitbutler 0.19.9 added two system dependencies that the nixpkgs
-                # recipe does not list:
-                #   sqlite     -> linker: "cannot find -lsqlite3"
-                #   oniguruma  -> onig_sys build.rs: "Unable to find oniguruma in pkg-config"
-                # Remove once nixpkgs ships these in gitbutler's buildInputs.
-                gitbutler = prev.gitbutler.overrideAttrs (old: {
-                  buildInputs = (old.buildInputs or [ ]) ++ [
-                    final.sqlite
-                    final.oniguruma
-                  ];
-                });
+                  gitbutler = prev.gitbutler.overrideAttrs (old: {
+                    RUST_MIN_STACK = "134217728";
+                    CARGO_PROFILE_RELEASE_LTO = "false";
+                    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+                    NODE_OPTIONS = "--max-old-space-size=8192";
+                  });
               })
-
-              nix-cachyos-kernel.overlays.pinned
             ];
 
             nix.package = pkgs.lixPackageSets.stable.lix;

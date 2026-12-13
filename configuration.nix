@@ -23,7 +23,7 @@ in
       efi.canTouchEfiVariables = true;
     };
 
-    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
+    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-x86_64-v3;
   };
 
   environment.etc = {
@@ -43,11 +43,27 @@ in
     fsType = "ext4";
   };
 
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
+  hardware = {
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
+    keyboard.zsa.enable = true;
+    sane = {
+      enable = true;
+      brscan5 = {
+        enable = true;
+        netDevices = {
+          home_office = {
+            name = "home_office";
+            ip = "192.168.0.51";
+            model = "MFC-L3720CDW";
+          };
+        };
+      };
+      extraBackends = [ ];
+    };
   };
-  hardware.keyboard.zsa.enable = true;
 
   home-manager = {
     extraSpecialArgs = {
@@ -103,6 +119,14 @@ in
     settings = {
       auto-optimise-store = true;
       experimental-features = [ "nix-command" "flakes" ];
+      substituters = [
+          "https://cache.nixos.org/"
+          "https://attic.xuyh0120.win/lantian"
+        ];
+        trusted-public-keys = [
+          "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+          "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
+        ];
     };
   };
 
@@ -112,7 +136,7 @@ in
   users.users.${primary_username} = {
     isNormalUser = true;
     description = primary_user_full_name;
-    extraGroups = [ "gamemode" "lp" "networkmanager" "podman" "wheel" ];
+    extraGroups = [ "gamemode" "lp" "networkmanager" "podman" "scanner" "wheel" ];
     shell = pkgs.fish;
   };
 
